@@ -1,0 +1,48 @@
+# 变异测试与负例（空骨架）验证记录（真实执行于干净复制目录）
+
+MUT-1 漏算首付与佣金 upfront（从累计买房支出中剔除）
+  exit_code=1
+  ✖ T05 月费按期数展开：第 5 年累计月供 = 60 × M，累计物业 = 60 × 420 (3.4168ms)
+  ✖ T08 高租金高首付场景存在回本交叉点，且回本年份与逐年扫描完全一致 (0.9021ms)
+  ✖ T11 押金单独计算但不计入累计净支出 (0.7602ms)
+  ✖ T15 参数边界 100% 全款（0 贷款本金）月供为 0 不除零 (0.805ms)
+  ℹ pass 18
+  ℹ fail 4
+  ✖ failing tests:
+  ✖ T05 月费按期数展开：第 5 年累计月供 = 60 × M，累计物业 = 60 × 420 (3.4168ms)
+  ✖ T08 高租金高首付场景存在回本交叉点，且回本年份与逐年扫描完全一致 (0.9021ms)
+  ✖ T11 押金单独计算但不计入累计净支出 (0.7602ms)
+
+MUT-2 贷款结清后月供仍继续累加（去掉 min 封顶）
+  exit_code=1
+  ✖ T06 贷款还完后月供停止增长，但物业费继续累计 (2.4625ms)
+  ℹ pass 21
+  ℹ fail 1
+  ✖ failing tests:
+  ✖ T06 贷款还完后月供停止增长，但物业费继续累计 (2.4625ms)
+
+MUT-3 差额符号反转（改成 totalBuy - totalRent）
+  exit_code=1
+  ✖ T05 月费按期数展开：第 5 年累计月供 = 60 × M，累计物业 = 60 × 420 (3.542ms)
+  ✖ T07 累计差额符号定义：累计租金 − 累计买房 (14.2982ms)
+  ✖ T08 高租金高首付场景存在回本交叉点，且回本年份与逐年扫描完全一致 (2.0691ms)
+  ✖ T09 30 年内未回本返回 null（不返回 0 或 -1） (1.5008ms)
+  ✖ T10 第 1 年即回本时 findBreakEvenYear 返回 1 (1.2443ms)
+  ✖ T11 押金单独计算但不计入累计净支出 (1.7636ms)
+  ℹ pass 16
+  ℹ fail 6
+  ✖ failing tests:
+  ✖ T05 月费按期数展开：第 5 年累计月供 = 60 × M，累计物业 = 60 × 420 (3.542ms)
+
+NEG-1 未实现的学习者起始骨架 starter/js/calc.js（负例/空提交测试）
+  exit_code=1
+  ✖ starter round2 (1.743ms)
+  ✖ starter monthlyPayment (0.263ms)
+  ✖ starter computeYearRow (0.3148ms)
+  ℹ pass 0
+  ℹ fail 3
+  ✖ failing tests:
+  ✖ starter round2 (1.743ms)
+  ✖ starter monthlyPayment (0.263ms)
+
+RESTORE 恢复参考实现后复跑: exit_code=0, ℹ pass 22, ℹ fail 0

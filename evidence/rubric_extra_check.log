@@ -1,10 +1,8 @@
-$ C:\Users\Caterpillar\AppData\Local\Programs\Python\Python312\python.exe -X utf8 tests/verify_rubric.py
-exit_code=0
-[PASS] rubric.json 结构校验通过：total=32, categories={'visual': 10, 'functional': 12, 'quantitative': 10}
-[PASS] V04 scope-note 明确标注「累计现金流支出口径」与「一次性计入」
-[PASS] V10 押金提示含金额 11,200.00 与「不计入」
-[PASS] F05 展开全部 1–30 年（30 行）与收起关键档位（8 行）切换正确
-[PASS] Q07 贷款 5 年结清后第 5 年与第 10 年累计月供均为 2,052,707.40（完全相等）
-[PASS] F09 柱状图模式数据柱 rect 数量 61 >= 60
-[PASS] F08 候选方案下限 2 个约束与提示正确
-[PASS] Q10 CSV 各行买房支出与页面表格完全相等（误差 <0.01）
+[PASS] rubric.json �ṹУ��ͨ����total=32, categories={'visual': 10, 'functional': 12, 'quantitative': 10}
+[PASS] V04 scope-note ��ȷ��ע���ۼ��ֽ���֧���ھ����롸һ���Լ��롹
+[PASS] V10 Ѻ����ʾ����� 11,200.00 �롸�����롹
+[PASS] F05 չ��ȫ�� 1�C30 �꣨30 �У�������ؼ���λ��8 �У��л���ȷ
+[PASS] Q07 ���� 5 ������� 5 ����� 10 ���ۼ��¹���Ϊ 2,052,707.40����ȫ��ȣ�
+[PASS] F09 ��״ͼģʽ������ rect ���� 61 >= 60
+[PASS] F08 ��ѡ�������� 2 ��Լ������ʾ��ȷ
+[PASS] Q10 CSV ������֧����ҳ�������ȫ��ȣ���� <0.01��

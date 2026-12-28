@@ -1,0 +1,123 @@
+
+=== CMD: npm ci --registry=https://registry.npmmirror.com && npm run build | EXIT: 0 ===
+
+added 63 packages in 1m
+
+7 packages are looking for funding
+  run `npm fund` for details
+
+> rent-lifecycle-cashflow-desk@1.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.84 kB │ gzip:  0.63 kB
+dist/assets/index-BVRX8Zsy.css    7.65 kB │ gzip:  2.29 kB
+dist/assets/index-Br-04hMp.js   164.87 kB │ gzip: 53.64 kB
+✓ built in 3.63s
+
+
+
+=== CMD: ['node', '--test', 'tests/calc.test.mjs'] | EXIT: 0 ===
+✔ T01 round2 标准十进制四舍五入保留 2 位小数 (1.6519ms)
+✔ T02 等额本息月供公式正确（独立手算公式对照） (0.2897ms)
+✔ T03 r=0 时月供退化为 P/n，不出现 NaN 或 Infinity (0.2295ms)
+✔ T04 首付一次性计入：第 1、5、10 年 upfront 完全相同且不随时间翻倍 (0.7042ms)
+✔ T05 月费按期数展开：第 5 年累计月供 = 60 × M，累计物业 = 60 × 420 (0.4958ms)
+✔ T06 贷款还完后月供停止增长，但物业费继续累计 (0.3971ms)
+✔ T07 累计差额符号定义：累计租金 − 累计买房 (0.328ms)
+✔ T08 高租金高首付场景存在回本交叉点，且回本年份与逐年扫描完全一致 (1.0296ms)
+✔ T09 30 年内未回本返回 null（不返回 0 或 -1） (2.4174ms)
+✔ T10 第 1 年即回本时 findBreakEvenYear 返回 1 (0.5306ms)
+✔ T11 押金单独计算但不计入累计净支出 (0.3067ms)
+✔ T12 方案差额排序：按累计差额从小到大升序 (0.7428ms)
+✔ T13 方案差额排序稳定性：差额完全相同时保持原输入顺序 (2.1071ms)
+✔ T14 参数边界 0% 首付不崩溃且首付为 0、月供等于全额贷款月供 (0.5641ms)
+✔ T15 参数边界 100% 全款（0 贷款本金）月供为 0 不除零 (0.3139ms)
+✔ T16 最短租期第 1 年、非法年份兜底（0/负数/NaN）均不崩溃 (0.2694ms)
+✔ T17 年利率 0% 边界下累计月供 = 月数 × round2(P/n) (0.1324ms)
+✔ T18 computeSeries 生成完整 1..30 年且单调累计买房支出不降 (0.4191ms)
+✔ T19 KEY_YEARS 为需求指定的 8 个关键档位 (0.1947ms)
+✔ T20 CSV 导出带 UTF-8 BOM、正确表头、无千分位逗号、金额 2 位小数 (0.6192ms)
+✔ T21 合成数据集包含 8 套房源且所有参数均合法 (0.2516ms)
+✔ T22 normalizeParams 对负首付/负租金等异常输入做安全钳制 (0.2252ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 294.8848
+
+
+
+=== CMD: ['python', 'tests/verify_rubric.py'] | EXIT: 0 ===
+[PASS] rubric.json �ṹУ��ͨ����total=32, categories={'visual': 10, 'functional': 12, 'quantitative': 10}
+[PASS] V04 scope-note ��ȷ��ע���ۼ��ֽ���֧���ھ����롸һ���Լ��롹
+[PASS] V10 Ѻ����ʾ����� 11,200.00 �롸�����롹
+[PASS] F05 չ��ȫ�� 1�C30 �꣨30 �У�������ؼ���λ��8 �У��л���ȷ
+[PASS] Q07 ���� 5 ������� 5 ����� 10 ���ۼ��¹���Ϊ 2,052,707.40����ȫ��ȣ�
+[PASS] F09 ��״ͼģʽ������ rect ���� 61 >= 60
+[PASS] F08 ��ѡ�������� 2 ��Լ������ʾ��ȷ
+[PASS] Q10 CSV ������֧����ҳ�������ȫ��ȣ���� <0.01��
+
+
+
+=== CMD: ['python', 'tests/e2e_test.py'] | EXIT: 0 ===
+[e2e] ��ʱ��̬����������: http://127.0.0.1:20592/ (pid=13520)
+[PASS] E2E-01 ҳ���������أ�������ȷ
+[PASS] E2E-02 1280x800 �����ӿ���ҳ�漶�������
+[PASS] E2E-03 Ĭ�ϵ� 10 ������ֵ�� Python ������ʽһ�£�totalBuy=1931498.00, diff=-1259498.00��
+[PASS] E2E-04 �л� H03������/�������������� 22 ����ת����53847.52�����ر��ձ�� 21 ����ȷ
+[PASS] E2E-05 �޸�������Ϊ 0% ����ʵʱ���㣬�� 22 ���ۼ���֧��=1719839.12 ��ȷ
+[PASS] E2E-06 SVG ͼ����Ⱦ������/��״�л��������ѽ�ͼ��
+[PASS] E2E-07 �������������ȷ��[-2137884.2, -1460447.0, -129535.4]�������� 4 ������Լ������ʾ��Ч
+[PASS] E2E-08 CSV ���سɹ��ҷǿգ�982 �ֽڣ�UTF-8 BOM + 11 �б�ͷ + 8 �����У�
+[PASS] E2E-09 ���ò����ָ�Ĭ������ 10 ����Ĭ���׸�����
+[PASS] E2E-10 ȫ���� pageerror = 0��console error = 0
+[PASS] E2E-11 390x844 �ƶ��ӿ���ҳ�漶������������������ڲ��ɺ���������ѽ�ͼ��
+[e2e] ��ʱ��̬�����ѹر�: pid=13520
+
+[e2e] ALL PASSED: 11 checks passed (screenshots in evidence/)
+
+
+
+=== CMD: ['python', 'tests/parent_independent_check.py'] | EXIT: 0 ===
+[PY-1] ������ 13 �� �� 30 �� = 390 �� �� 15 �ֶΣ�Python Decimal �� calc.mjs ��һ���ֶ��� = 0
+[PY-2] �׸�һ���Լ��룺H01 ��1/10�� upfront ��Ϊ 857600.00���׸� 804000.00 + Ӷ�� 53600.00����������ݷ���
+[PY-3] �·Ѱ�����չ����ⶥ��5�����5/10���ۼ��¹���Ϊ 2052707.40��60��34211.79������10�����ҵ�Ѷ����� 25200.00
+[PY-4] �ر���� Python �� JS ȫ��һ�£�H03 Ĭ��=21����20�� diff=-1956.80����21�� diff=25945.36����H01 Ĭ��=None��30����δ�ر���
+[PY-5] ����������򣨵�15�꣩��Python ˳�� ['H02', 'H01', 'H03']����� [-2151537.2, -1460447.0, -141467.6] �� calc.mjs ��ȫһ��
+[PY-6] ����֤�� CSV (rent-buy-cashflow-H01-y15.csv) 8 �����й���У��ͨ�����׸�+Ӷ��+�¹�+��ҵ=���򷿣����-��=��
+[PY-CSV] buildCsv �� UTF-8 BOM=True������=9
+[RESULT] ALL INDEPENDENT PYTHON CHECKS PASSED
+
+
+
+=== SUMMARY: build=0 unit=0 rubric=0 e2e=0 parent=0 ===
+
+=== CMD: python tests/verify_rubric.py (PYTHONUTF8=1) | EXIT: 0 ===
+[PASS] rubric.json 结构校验通过：total=32, categories={'visual': 10, 'functional': 12, 'quantitative': 10}
+[PASS] V04 scope-note 明确标注「累计现金流支出口径」与「一次性计入」
+[PASS] V10 押金提示含金额 11,200.00 与「不计入」
+[PASS] F05 展开全部 1–30 年（30 行）与收起关键档位（8 行）切换正确
+[PASS] Q07 贷款 5 年结清后第 5 年与第 10 年累计月供均为 2,052,707.40（完全相等）
+[PASS] F09 柱状图模式数据柱 rect 数量 61 >= 60
+[PASS] F08 候选方案下限 2 个约束与提示正确
+[PASS] Q10 CSV 各行买房支出与页面表格完全相等（误差 <0.01）
+
+
+=== CMD: python tests/parent_independent_check.py (PYTHONUTF8=1) | EXIT: 0 ===
+[PY-1] 参数集 13 组 × 30 年 = 390 行 × 15 字段，Python Decimal 与 calc.mjs 不一致字段数 = 0
+[PY-2] 首付一次性计入：H01 第1/10年 upfront 均为 857600.00（首付 804000.00 + 佣金 53600.00），不随年份翻倍
+[PY-3] 月费按期数展开与封顶：5年贷第5/10年累计月供均为 2052707.40（60×34211.79），第10年仅物业费多增加 25200.00
+[PY-4] 回本年份 Python 与 JS 全部一致：H03 默认=21（第20年 diff=-1956.80，第21年 diff=25945.36），H01 默认=None（30年内未回本）
+[PY-5] 方案差额升序（第15年）：Python 顺序 ['H02', 'H01', 'H03']，差额 [-2151537.2, -1460447.0, -141467.6] 与 calc.mjs 完全一致
+[PY-6] 包内证据 CSV (rent-buy-cashflow-H01-y15.csv) 8 行逐行勾稽校验通过（首付+佣金+月供+物业=总买房，租金-买房=差额）
+[PY-CSV] buildCsv 带 UTF-8 BOM=True，行数=9
+[RESULT] ALL INDEPENDENT PYTHON CHECKS PASSED
+
