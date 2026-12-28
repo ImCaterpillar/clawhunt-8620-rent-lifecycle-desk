@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>租金全周期台 · 起始工程（待补全）</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>租金全周期台：首付与年成本对比（起始骨架）</h1>
+    <p>补全 <code>js/calc.js</code> 中的计算函数并完善 <code>js/app.js</code> 的渲染与交互。本骨架无需构建工具。</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-label="参数面板">
+      <h2>房源与参数</h2>
+      <label>选择房源
+        <select id="property-select"></select>
+      </label>
+      <label>首付比例（%）<input id="down-ratio" type="number" min="0" max="70" step="5" value="30" /></label>
+      <label>贷款年利率（%）<input id="annual-rate" type="number" min="0" max="10" step="0.05" value="3.6" /></label>
+      <label>贷款年限（年）<input id="loan-years" type="number" min="5" max="30" step="1" value="30" /></label>
+      <label>月物业费（元）<input id="property-fee" type="number" min="0" max="3000" step="10" value="420" /></label>
+      <label>参考月租金（元）<input id="monthly-rent" type="number" min="500" max="50000" step="50" value="5600" /></label>
+      <label>持有/租期 T（年）<input id="horizon" type="range" min="1" max="30" value="10" /> <span id="horizon-value">10</span> 年</label>
+      <div class="actions">
+        <button id="export-csv" type="button">导出 CSV</button>
+        <button id="reset-btn" type="button">重置参数</button>
+      </div>
+    </section>
+
+    <section class="content">
+      <div id="summary-cards" class="cards"></div>
+      <section class="panel">
+        <h2>首付与年成本对比表</h2>
+        <div class="table-wrap">
+          <table id="cashflow-table">
+            <thead>
+              <tr>
+                <th>年份</th><th>一次性首付+佣金</th><th>累计月供支出</th><th>累计物业费</th>
+                <th>累计买房总支出</th><th>累计租金总支出</th><th>累计差额(租−买)</th><th>月均差额</th>
+              </tr>
+            </thead>
+            <tbody id="cashflow-tbody"><tr><td colspan="8">请补全计算与渲染逻辑</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>方案差额排序</h2>
+        <div id="ranking-container">待实现：按当前选定年份的累计差额从小到大排序</div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

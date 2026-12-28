@@ -1,0 +1,17 @@
+$ C:\Users\Caterpillar\AppData\Local\Programs\Python\Python312\python.exe -X utf8 tests/e2e_test.py
+exit_code=0
+[e2e] 临时静态服务已启动: http://127.0.0.1:55509/ (pid=33524)
+[PASS] E2E-01 页面正常加载，标题正确
+[PASS] E2E-02 1280x800 桌面视口无页面级横向溢出
+[PASS] E2E-03 默认第 10 年行数值与 Python 独立公式一致（totalBuy=1931498.00, diff=-1259498.00）
+[PASS] E2E-04 切换 H03、滑块/快捷年份联动：第 22 年差额转正（53847.52），回本徽标第 21 年正确
+[PASS] E2E-05 修改年利率为 0% 触发实时重算，第 22 年累计买房支出=1719839.12 正确
+[PASS] E2E-06 SVG 图表渲染与折线/柱状切换正常（已截图）
+[PASS] E2E-07 方案差额升序正确（[-2137884.2, -1460447.0, -129535.4]），上限 4 个方案约束与提示生效
+[PASS] E2E-08 CSV 下载成功且非空（982 字节，UTF-8 BOM + 11 列表头 + 8 数据行）
+[PASS] E2E-09 重置参数恢复默认租期 10 年与默认首付比例
+[PASS] E2E-10 全流程 pageerror = 0、console error = 0
+[PASS] E2E-11 390x844 移动视口无页面级横向溢出，表格容器内部可横向滚动（已截图）
+[e2e] 临时静态服务已关闭: pid=33524
+
+[e2e] ALL PASSED: 11 checks passed (screenshots in evidence/)

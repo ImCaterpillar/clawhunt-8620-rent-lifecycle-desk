@@ -1,0 +1,12 @@
+Fresh verification on clean pkg copy (node_modules excluded during copy, then npm ci + npm run build):
+$ cd reference && npm ci --no-audit --no-fund && npm run build
+added 63 packages; vite v5.4.21 built in 3.50s; dist/index.html 0.84 kB, css 7.65 kB, js 164.87 kB
+EXIT CODE = 0
+$ node --test tests/calc.test.mjs
+tests 22, pass 22, fail 0, EXIT CODE = 0
+$ python -X utf8 tests/e2e_test.py
+11 checks passed (screenshots regenerated), EXIT CODE = 0
+$ python -X utf8 tests/verify_rubric.py
+8 rubric checks passed (32 items, visual=10 functional=12 quantitative=10), EXIT CODE = 0
+$ python -X utf8 tests/parent_independent_check.py
+390 rows x 15 fields Decimal vs calc.mjs mismatch=0, ALL INDEPENDENT PYTHON CHECKS PASSED, EXIT CODE = 0

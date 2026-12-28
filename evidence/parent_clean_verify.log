@@ -1,0 +1,10 @@
+$ parent_independent_check.py
+exit_code=0
+[PY-1] 参数集 13 组 × 30 年 = 390 行 × 15 字段，Python Decimal 与 calc.mjs 不一致字段数 = 0
+[PY-2] 首付一次性计入：H01 第1/10年 upfront 均为 857600.00（首付 804000.00 + 佣金 53600.00），不随年份翻倍
+[PY-3] 月费按期数展开与封顶：5年贷第5/10年累计月供均为 2052707.40（60×34211.79），第10年仅物业费多增加 25200.00
+[PY-4] 回本年份 Python 与 JS 全部一致：H03 默认=21（第20年 diff=-1956.80，第21年 diff=25945.36），H01 默认=None（30年内未回本）
+[PY-5] 方案差额升序（第15年）：Python 顺序 ['H02', 'H01', 'H03']，差额 [-2151537.2, -1460447.0, -141467.6] 与 calc.mjs 完全一致
+[PY-6] 包内证据 CSV (rent-buy-cashflow-H01-y15.csv) 8 行逐行勾稽校验通过（首付+佣金+月供+物业=总买房，租金-买房=差额）
+[PY-CSV] buildCsv 带 UTF-8 BOM=True，行数=9
+[RESULT] ALL INDEPENDENT PYTHON CHECKS PASSED

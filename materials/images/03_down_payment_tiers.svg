@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="430" viewBox="0 0 680 430" role="img" aria-label="首付档位与月供示意">
+  <title>首付档位与月供示意</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="680" height="430" rx="18" fill="url(#bg)"/>
+  
+  <text x="36" y="52" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#0f172a">首付比例档位如何改变月供（原创几何示意）</text>
+  <text x="36" y="80" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#475569">贷款本金 P = 总价 − 首付；首付比例越高，月供压力越小但一次性投入越大</text>
+  <rect x="48" y="120" width="120" height="240" rx="10" fill="#1d4ed8"/>
+  <rect x="48" y="120" width="120" height="72" rx="10" fill="#93c5fd"/>
+  <text x="108" y="162" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">30% 首付</text>
+  <text x="108" y="390" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#0f172a">70% 贷款</text>
+  <rect x="218" y="120" width="120" height="240" rx="10" fill="#1d4ed8"/>
+  <rect x="218" y="120" width="120" height="96" rx="10" fill="#93c5fd"/>
+  <text x="278" y="174" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">40% 首付</text>
+  <text x="278" y="390" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" fill="#0f172a">60% 贷款</text>
+  <g fill="#e0f2fe" stroke="#38bdf8">
+    <rect x="410" y="156" width="210" height="54" rx="8"/><rect x="410" y="232" width="174" height="54" rx="8"/><rect x="410" y="308" width="132" height="54" rx="8"/>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#0c4a6e" font-weight="700">
+    <text x="426" y="189">等额本息月供 M</text><text x="426" y="265">M = P·r·(1+r)ⁿ / …</text><text x="426" y="341">r=0 时 M = P/n</text>
+  </g>
+
+</svg>

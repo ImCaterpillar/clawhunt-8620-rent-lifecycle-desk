@@ -1,0 +1,20 @@
+{
+  "name": "rent-lifecycle-cashflow-desk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "租金全周期台：首付与年成本对比 —— 房产中介顾问决策仪表盘（纯前端参考成品）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

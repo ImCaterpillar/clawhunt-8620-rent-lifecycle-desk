@@ -1,0 +1,18 @@
+交付《租金全周期台：首付与年成本对比》完整题包（房产中介·Visual Coding·中等），根目录即单仓库自包含四件套。
+
+一、具名目录与验收标准对应
+- 标准1（四部分齐全）：`requirements/README_BRIEF.md`（原始委托、两轮演进 V0-V2、手算公式）；输入素材 `materials/properties.json`、`materials/properties.csv`、`materials/generate_materials.py` 及 `materials/images/01_cost_structure.svg` 至 `04_plan_ranking.svg`（4张原创SVG）；参考成品 `reference/`（`package.json`、`package-lock.json`、`src/App.jsx`、`src/lib/calc.mjs`、`src/components/CashflowChart.jsx`、`README.md`，另附 `starter/` 学习者骨架）；rubric 为 `rubric/rubric.json` 与 `rubric/RUBRIC.md`（32条：视觉10/功能12/定量10，均为是/否判据）。
+- 标准2/3：`tests/calc.test.mjs`、`tests/e2e_test.py`、`tests/verify_rubric.py`、`tests/parent_independent_check.py` 与 `evidence/` 截图日志支撑自动判定；`SOURCES.md` 与 `materials/SOURCES_LICENSE.md` 对应标准4；本选题聚焦租买现金流差额与多方案排序，独立选题满足标准5。
+
+二、环境、依赖与离线启动
+环境：Node v24.16.0 / npm 11.13.0（需≥18），Python 3.12.3 + Playwright（Chromium 153）。依赖锁定 react/react-dom 18.3、vite 5.4.21（MIT）。有网时 `cd reference && npm ci && npm run build`；无外网时包内已带构建产物 `reference/dist/`，直接 `python -m http.server 8000 -d reference/dist` 访问 http://127.0.0.1:8000/，无需任何后端或外部接口。
+
+三、真实执行的验证命令与输出摘要
+1) `npm ci --no-audit --no-fund && npm run build`：退出码0（复制包未带 node_modules，全新安装63包后 vite 构建成功，js 164.87 kB）。
+2) `node --test tests/calc.test.mjs`：退出码0，tests=22, pass=22, fail=0。覆盖0利率、0首付、全款、非法参数钳制、押金不计入等边界与负例，证明参考解通过；异常输入安全兜底。
+3) `python -X utf8 tests/e2e_test.py`：退出码0，11项全过：1280x800与390x844均无页面级横向溢出、第10年 totalBuy=1931498.00/diff=-1259498.00 与独立Python一致、H03第21年回本、0%利率重算、2-4方案上下限约束、CSV 982字节UTF-8 BOM导出、pageerror与console error均为0，5张截图已刷新。
+4) `python -X utf8 tests/verify_rubric.py`：退出码0，rubric结构32条（10/12/10）及口径标注、展开30年/收起8年、5年贷月供封顶、61根柱、CSV勾稽8项检查全过。
+5) `python -X utf8 tests/parent_independent_check.py`：退出码0，13组参数×30年×15字段用 Decimal 独立重算与 calc.mjs 不一致数=0，排序、回本与CSV逐行勾稽通过。所有退出码与原始输出已存 `evidence/unit_test.log`、`e2e_test.log`、`rubric_extra_check.log`、`parent_clean_verify.log`。
+
+四、来源与授权
+全部需求文档、8套房源数据（固定种子 seed=8620 合成脱敏）、4张SVG、参考成品代码与测试均为本题原创制作，以 MIT License 释放（见 `SOURCES.md`），授权覆盖 AI 模型训练、评测与改写加工；不含真实房产挂牌、个人隐私、生产数据或有效凭证，第三方仅 npm 的 react/vite 等 MIT 开源依赖且构建后纯离线运行。

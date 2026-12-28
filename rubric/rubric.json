@@ -1,0 +1,206 @@
+{
+  "rubric_name": "《租金全周期台：首付与年成本对比》验收 Rubric",
+  "version": "1.0.0",
+  "category": "房产中介 · Visual Coding 网站开发 · 中等",
+  "binary_rule": "所有判据均为非此即彼的是/否判定（pass_condition 满足为 Yes，否则为 No），不允许 0.5 分模糊档。",
+  "count_summary": {
+    "total": 32,
+    "visual": 10,
+    "functional": 12,
+    "quantitative": 10
+  },
+  "items": [
+    {
+      "id": "V01",
+      "category": "visual",
+      "description": "页面顶部标题与品牌信息清晰呈现选题名称",
+      "pass_condition": "在浏览器打开后，页面主标题（h1，data-testid='app-title'）文本完整包含「租金全周期台」和「首付与年成本对比」字样，且无文字截断或重叠。"
+    },
+    {
+      "id": "V02",
+      "category": "visual",
+      "description": "桌面 1280×800 采用仪表盘分栏布局且无页面级横向溢出",
+      "pass_condition": "视口设为 1280×800 时，左侧参数面板宽度在 280–380px 之间，右侧主工作区与其并排显示；Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) <= 1280。"
+    },
+    {
+      "id": "V03",
+      "category": "visual",
+      "description": "四张核心指标卡并排展示且数值使用等宽/千分位格式清晰可读",
+      "pass_condition": "首屏存在 4 张指标卡（累计买房总支出、累计租金总支出、累计现金流差额(租−买)、回本年份），金额均带千分位分隔符与 2 位小数（回本卡除外），卡片高度一致（差值 ≤ 4px）。"
+    },
+    {
+      "id": "V04",
+      "category": "visual",
+      "description": "核心对比表表头完整且明确标注累计现金流支出口径",
+      "pass_condition": "对比表（data-testid='cashflow-table'）表头包含：年份、一次性首付+佣金、累计月供支出、累计物业费、累计买房总支出、累计租金总支出、累计现金流差额(租−买)、月均差额 共 8 列；表格上方 scope-note 文字包含「累计现金流支出口径」与「一次性计入」。"
+    },
+    {
+      "id": "V05",
+      "category": "visual",
+      "description": "当前选定租期年份在表格中高亮且有明确标记",
+      "pass_condition": "默认或点击某年份档位（如第 15 年）后，对应行（tr.row-active）具有非默认的高亮背景色（如浅黄色），且行内出现「当前」标记。"
+    },
+    {
+      "id": "V06",
+      "category": "visual",
+      "description": "累计差额正负颜色区分明确并附文字解释",
+      "pass_condition": "差额为负时字体颜色为橙/红色系（如 rgb(234,88,12)）且附「买房多支」或「买房多支出」说明；差额为正时字体颜色为绿色系（如 rgb(5,150,105)）且附「买房更省」说明。"
+    },
+    {
+      "id": "V07",
+      "category": "visual",
+      "description": "页面内包含真实数据驱动的 SVG 图表及图例",
+      "pass_condition": "页面存在内联 <svg data-testid='cashflow-chart'>，内部至少包含 2 条不同的折线 <path>（或两组柱状 <rect>）、坐标轴刻度文字与图例文字「累计买房总支出」「累计租金总支出」；不是静态图片替代。"
+    },
+    {
+      "id": "V08",
+      "category": "visual",
+      "description": "方案差额排序区展示清晰的 1-based 名次徽标",
+      "pass_condition": "方案排序表（data-testid='ranking-table'）中每行首列显示圆形或高对比徽标名次 1、2、3…，且当前选定年份在面板标题或说明文字中同步显示。"
+    },
+    {
+      "id": "V09",
+      "category": "visual",
+      "description": "移动端 390×844 布局纵向堆叠且无页面级横向溢出",
+      "pass_condition": "视口设为 390×844 时，左侧参数面板位于指标卡上方纵向排列；document.documentElement.scrollWidth <= 390 且 document.body.scrollWidth <= 390；对比表容器（table-scroll）自身 CSS overflow-x 为 auto 或 scroll 且 scrollWidth > clientWidth。"
+    },
+    {
+      "id": "V10",
+      "category": "visual",
+      "description": "押金资金占用说明与主成本表视觉分离、标注不计入",
+      "pass_condition": "对比表上方或脚注（data-testid='deposit-note'）单独展示当前租房押金金额（月租×2 个月），并明确写有「不计入」字样。"
+    },
+    {
+      "id": "F01",
+      "category": "functional",
+      "description": "房源下拉框提供 8 套合成房源并可正常切换",
+      "pass_condition": "房源选择控件（data-testid='property-select'）包含 8 个 option（对应 materials/properties.json 的 H01–H08）；切换到 H03 星河云筑后，总价与默认参数同步更新且页面无报错。"
+    },
+    {
+      "id": "F02",
+      "category": "functional",
+      "description": "首付比例档位按钮与自定义首付输入均可修改首付",
+      "pass_condition": "点击首付档位按钮（如 20%）或在首付输入框输入 40 后，一次性首付金额（不含佣金列除外的首付项，或卡片说明）与计算结果立即按新比例重算。"
+    },
+    {
+      "id": "F03",
+      "category": "functional",
+      "description": "年利率、贷款年限、月物业费、参考月租金参数均可编辑并实时生效",
+      "pass_condition": "分别修改 rate-input、loan-years-input、property-fee-input、rent-input 的值并触发 input/change 后，累计买房总支出或累计租金总支出在不刷新页面的情况下 200ms 内更新为新值。"
+    },
+    {
+      "id": "F04",
+      "category": "functional",
+      "description": "1–30 年租期滑块联动指标卡、表格高亮、图表游标与排序",
+      "pass_condition": "将 horizon-slider 的值从 10 改为 22 并触发 input 事件后：顶部「当前第 22 年」提示、差额指标卡数值、图表参考线 data-testid='chart-crosshair' 的 x 坐标、方案排序面板标题中的年份全部同步变为 22 年对应值。"
+    },
+    {
+      "id": "F05",
+      "category": "functional",
+      "description": "8 个关键年份快捷按钮与「展开全部 1–30 年」切换正常",
+      "pass_condition": "点击 year-chip（如 5、15、20 年）可将当前年份设为对应值；点击 toggle-all-years 后对比表行数由 8 变为 30，再次点击恢复为 8。"
+    },
+    {
+      "id": "F06",
+      "category": "functional",
+      "description": "回本年份指标随参数实时计算并在无交叉时显示「30 年内未回本」",
+      "pass_condition": "选择 H03（月租 8900、利率 3.7%、25 年）默认参数时回本卡显示「第 21 年」；切到 H01（澄湾景苑）默认参数时显示「30 年内未回本」，不出现 0、-1 或 NaN。"
+    },
+    {
+      "id": "F07",
+      "category": "functional",
+      "description": "方案差额排序严格按当前年份差额从小到大排列",
+      "pass_condition": "任意切换当前年份 T 后，data-testid='ranking-row' 行的差额数值满足 d1 <= d2 <= … <= dk，且 data-rank 属性依次为 1..k。"
+    },
+    {
+      "id": "F08",
+      "category": "functional",
+      "description": "候选方案支持勾选 2–4 个，越界时阻止变更并给出提示",
+      "pass_condition": "初始默认勾选 3 个；可增加至 4 个后排序表行数变为 4；继续勾选第 5 个方案时排序表仍为 4 行且出现可见提示（data-testid='plan-limit-hint'）；减少到 2 个后尝试取消最后一个（使数量 <2）同样被阻止并提示。"
+    },
+    {
+      "id": "F09",
+      "category": "functional",
+      "description": "SVG 图表支持折线图与柱状图模式切换",
+      "pass_condition": "点击 chart-mode-bar 后图表内出现表示买房与租金的双色矩形柱（<rect> 数据柱数量 >= 60），点击 chart-mode-line 后恢复显示两条路径折线 <path>。"
+    },
+    {
+      "id": "F10",
+      "category": "functional",
+      "description": "导出当前对比表 CSV，文件非空且表头、编码、行数正确",
+      "pass_condition": "点击 export-csv-btn 触发浏览器下载事件，下载文件字节数 > 500，以 UTF-8 BOM（EF BB BF）开头，首行解码后精确等于「年份,月数,一次性首付,一次性佣金,一次性首付加佣金,累计月供支出,累计物业费,累计买房总支出,累计租金总支出,累计现金流差额(租-买),月均差额」，共 1 行表头 + 8 行数据。"
+    },
+    {
+      "id": "F11",
+      "category": "functional",
+      "description": "重置参数按钮恢复当前房源默认参数与默认对比年 10 年",
+      "pass_condition": "先修改首付为 50%、租期滑块到 18、利率为 5%，点击 reset-btn 后：租期恢复「第 10 年」，首付恢复所选房源默认值（如 H01 为 30），指标卡数值恢复初始默认。"
+    },
+    {
+      "id": "F12",
+      "category": "functional",
+      "description": "全流程无浏览器运行时错误且纯前端无需后端 API",
+      "pass_condition": "完整执行加载、切房源、调滑块、改利率为 0%、切图表、改勾选方案、导出 CSV、重置全流程，捕获的 pageerror 数量为 0、console error 数量为 0，且所有网络请求仅指向静态资源（无后端接口依赖）。"
+    },
+    {
+      "id": "Q01",
+      "category": "quantitative",
+      "description": "等额本息月供公式计算精度正确（保留 2 位小数）",
+      "pass_condition": "对贷款本金 P=1,876,000、年利率 3.6%、贷款 30 年（n=360），月供 M 精确等于 8,529.15 元（与公式 round2(P*r*(1+r)^n/((1+r)^n−1)) 误差 ≤ 0.01 元）。"
+    },
+    {
+      "id": "Q02",
+      "category": "quantitative",
+      "description": "0% 利率时月供退化为 P/n 且不产生 NaN",
+      "pass_condition": "将贷款年利率设为 0%，贷款年限 20 年、首付比例使本金 P=1,200,000 时，月供显示为 5,000.00，累计月供第 10 年为 600,000.00，全页不出现 NaN。"
+    },
+    {
+      "id": "Q03",
+      "category": "quantitative",
+      "description": "首付与佣金一次性计入，不随租期年数累加",
+      "pass_condition": "H01 默认参数下，第 1、5、10、30 年对比表「一次性首付+佣金」列数值全部严格等于 857,600.00（首付 804,000.00 + 佣金 53,600.00）。"
+    },
+    {
+      "id": "Q04",
+      "category": "quantitative",
+      "description": "第 5 年累计买房总支出与累计租金手算基准一致",
+      "pass_condition": "H01 默认参数（总价 2,680,000、首付 30%、利率 3.6%、30 年贷款、物业 420、月租 5600）下，第 5 年行：累计月供=511,749.00、累计物业费=25,200.00、累计买房总支出=1,394,549.00、累计租金总支出=336,000.00（各值允许误差 ±0.05 元）。"
+    },
+    {
+      "id": "Q05",
+      "category": "quantitative",
+      "description": "第 5 年与第 10 年累计差额及月均差额手算基准一致",
+      "pass_condition": "沿用 Q04 参数：第 5 年差额（租−买）=-1,058,549.00、月均差额=-17,642.48；第 10 年累计买房=1,931,498.00、累计租金=672,000.00、差额=-1,259,498.00（允许误差 ±0.05 元）。"
+    },
+    {
+      "id": "Q06",
+      "category": "quantitative",
+      "description": "累计差额恒等于「累计租金总支出 − 累计买房总支出」且押金不计入",
+      "pass_condition": "抽取第 1、3、10、30 年任意参数组合的行，每行满足 round2(totalRent − totalBuy) === diff（误差 ≤ 0.01），且修改月租使押金变动时，买房总支出与累计差额只按租金支出变化，押金金额不出现在减法中。"
+    },
+    {
+      "id": "Q07",
+      "category": "quantitative",
+      "description": "贷款结清后累计月供封顶不再增长",
+      "pass_condition": "将贷款年限设为 5 年，读取第 5 年与第 10 年的累计月供支出，两者完全相等（差值 = 0.00），且第 10 年累计物业费为第 5 年的 2 倍。"
+    },
+    {
+      "id": "Q08",
+      "category": "quantitative",
+      "description": "H03 基准下第 20/21 年交叉与回本年份判定精确",
+      "pass_condition": "选择 H03 默认参数（总价 1,750,000、首付 30%、年利率 3.7%、25 年贷款、物业 310、月租 8900）：月供 M=6,264.82；第 20 年累计买房=2,137,956.80、累计差额=-1,956.80（<0）；第 21 年累计买房=2,216,854.64、累计差额=+25,945.36（≥0）；回本年份显示为「第 21 年」。"
+    },
+    {
+      "id": "Q09",
+      "category": "quantitative",
+      "description": "0% 首付与 30 年边界下各金额非负有限且不崩溃",
+      "pass_condition": "首付比例输入 0 后，一次性首付=0.00，首付+佣金=53,600.00（H01 佣金 2%），累计买房总支出与差额均为有限实数；切到第 30 年档，累计月供=12×30×月供M 精确展开。"
+    },
+    {
+      "id": "Q10",
+      "category": "quantitative",
+      "description": "CSV 中每一行数值与页面对比表对应行数值一致",
+      "pass_condition": "解析导出的 CSV 8 行数据，逐行核对「累计买房总支出」「累计租金总支出」「累计现金流差额(租-买)」三列数值与页面 data-testid='cashflow-table' 对应年份单元格解析值完全相等（误差 ≤ 0.01 元），且 CSV 中金额字符串无千分位逗号、固定 2 位小数。"
+    }
+  ]
+}

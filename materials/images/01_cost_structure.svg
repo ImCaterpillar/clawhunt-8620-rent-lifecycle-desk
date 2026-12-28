@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="456" viewBox="0 0 680 456" role="img" aria-label="买房与租房成本结构几何示意">
+  <title>买房与租房成本结构几何示意</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef2ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="680" height="456" rx="18" fill="url(#bg)"/>
+  
+  <text x="36" y="52" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#0f172a">买房前期投入 vs 租房月度投入（原创示意）</text>
+  <text x="36" y="80" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#475569">首付与佣金一次性计入第 0 期；月供、物业费、租金按期数展开</text>
+  <rect x="40" y="116" width="250" height="310" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <polygon points="70,180 165,112 260,180" fill="#2563eb"/>
+  <rect x="92" y="180" width="146" height="120" fill="#3b82f6"/>
+  <rect x="146" y="238" width="38" height="62" fill="#dbeafe"/>
+  <rect x="106" y="198" width="28" height="28" fill="#bfdbfe"/>
+  <rect x="196" y="198" width="28" height="28" fill="#bfdbfe"/>
+  <rect x="68" y="316" width="194" height="34" rx="6" fill="#1d4ed8"/>
+  <text x="165" y="339" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#ffffff">一次性：首付 + 佣金</text>
+  <rect x="68" y="362" width="92" height="40" rx="6" fill="#dbeafe"/>
+  <text x="114" y="388" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#1e40af">月供</text>
+  <rect x="170" y="362" width="92" height="40" rx="6" fill="#e0e7ff"/>
+  <text x="216" y="388" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="14" fill="#3730a3">物业费</text>
+  <rect x="330" y="116" width="310" height="310" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  <g fill="#0d9488">
+    <rect x="356" y="330" width="24" height="70" rx="3"/><rect x="388" y="310" width="24" height="90" rx="3"/>
+    <rect x="420" y="292" width="24" height="108" rx="3"/><rect x="452" y="274" width="24" height="126" rx="3"/>
+    <rect x="484" y="256" width="24" height="144" rx="3"/><rect x="516" y="238" width="24" height="162" rx="3"/>
+    <rect x="548" y="220" width="24" height="180" rx="3"/><rect x="580" y="202" width="24" height="198" rx="3"/>
+  </g>
+  <line x1="352" y1="400" x2="616" y2="400" stroke="#64748b" stroke-width="2"/>
+  <text x="485" y="168" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#0f766e">月租 × 12 × 年数</text>
+  <text x="485" y="192" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#64748b">押金单独列示，不计入支出</text>
+
+</svg>
